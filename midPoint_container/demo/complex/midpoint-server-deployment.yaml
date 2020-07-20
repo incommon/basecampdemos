@@ -1,0 +1,63 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: /home/ekromhout/src/kompose/kompose convert -f docker-compose.yml
+    kompose.version: 1.7.0 (HEAD)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: midpoint-server
+  name: midpoint-server
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        io.kompose.service: midpoint-server
+    spec:
+      containers:
+      - env:
+        - name: ENV
+          value: /usr/share/Modules/init/profile.sh
+        image: midpoint-server
+        name: midpoint-server
+        ports:
+        - containerPort: 443
+        resources: {}
+        volumeMounts:
+        - mountPath: /opt/midpoint/var
+          name: midpoint-home
+        - mountPath: /etc/shibboleth/shibboleth2.xml
+          name: midpoint-server-claim1
+        - mountPath: /etc/shibboleth/idp-metadata.xml
+          name: midpoint-server-claim2
+        - mountPath: /etc/shibboleth/sp-cert.pem
+          name: midpoint-server-claim3
+        - mountPath: /etc/pki/tls/certs/host-cert.pem
+          name: midpoint-server-claim4
+        - mountPath: /etc/pki/tls/certs/cachain.pem
+          name: midpoint-server-claim5
+      restartPolicy: Always
+      volumes:
+      - name: midpoint-home
+        persistentVolumeClaim:
+          claimName: midpoint-home
+      - name: midpoint-server-claim1
+        persistentVolumeClaim:
+          claimName: midpoint-server-claim1
+      - name: midpoint-server-claim2
+        persistentVolumeClaim:
+          claimName: midpoint-server-claim2
+      - name: midpoint-server-claim3
+        persistentVolumeClaim:
+          claimName: midpoint-server-claim3
+      - name: midpoint-server-claim4
+        persistentVolumeClaim:
+          claimName: midpoint-server-claim4
+      - name: midpoint-server-claim5
+        persistentVolumeClaim:
+          claimName: midpoint-server-claim5
+status: {}

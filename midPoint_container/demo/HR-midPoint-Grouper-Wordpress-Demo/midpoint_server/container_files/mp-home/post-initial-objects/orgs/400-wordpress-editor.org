@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+	xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+	xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
+	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="763552a7-8e32-41ed-ac02-0175d23b9ec9" version="5">
+    <name>generic_app:wordpress:editor:authorized</name>
+    <extension xmlns:gen612="http://grouper-demo.tier.internet2.edu">
+        <gen612:grouperName xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="xsd:string">app:wordpress:editor:authorized</gen612:grouperName>
+        <gen612:ldapDn xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="xsd:string">cn=app:wordpress:editor:authorized,ou=generic,ou=Groups,dc=internet2,dc=edu</gen612:ldapDn>
+    </extension>
+    <parentOrgRef oid="1f339075-5b2f-4a18-9c98-451f3eb0d28d" relation="org:default" type="c:OrgType">
+        <!-- generic-groups -->
+    </parentOrgRef>
+    <metadata>
+        <requestTimestamp>2020-07-16T19:16:06.080Z</requestTimestamp>
+        <requestorRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+            <!-- administrator -->
+        </requestorRef>
+        <createTimestamp>2020-07-16T19:16:06.114Z</createTimestamp>
+        <creatorRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+            <!-- administrator -->
+        </creatorRef>
+        <createChannel>http://midpoint.evolveum.com/xml/ns/public/provisioning/channels-3#reconciliation</createChannel>
+        <createTaskRef oid="605a0127-a313-442a-9d5e-151eac8b0745" relation="org:default" type="c:TaskType">
+            <!-- Grouper reconciliation (groups) -->
+        </createTaskRef>
+        <modifyTimestamp>2020-07-17T20:20:36.583Z</modifyTimestamp>
+        <modifierRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+            <!-- administrator -->
+        </modifierRef>
+        <modifyChannel>http://midpoint.evolveum.com/xml/ns/public/gui/channels-3#user</modifyChannel>
+        <lastProvisioningTimestamp>2020-07-17T20:20:36.583Z</lastProvisioningTimestamp>
+    </metadata>
+    <lifecycleState>active</lifecycleState>
+    <assignment id="1">
+        <metadata>
+            <requestTimestamp>2020-07-16T19:16:06.080Z</requestTimestamp>
+            <requestorRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+                <!-- administrator -->
+            </requestorRef>
+            <createTimestamp>2020-07-16T19:16:06.114Z</createTimestamp>
+            <creatorRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+                <!-- administrator -->
+            </creatorRef>
+            <createChannel>http://midpoint.evolveum.com/xml/ns/public/provisioning/channels-3#reconciliation</createChannel>
+            <createTaskRef oid="605a0127-a313-442a-9d5e-151eac8b0745" relation="org:default" type="c:TaskType">
+                <!-- Grouper reconciliation (groups) -->
+            </createTaskRef>
+        </metadata>
+        <targetRef oid="5f2b96d2-49b5-4a8a-9601-14457309a69b" relation="org:default" type="c:ArchetypeType">
+            <!-- generic-grouper-group -->
+        </targetRef>
+        <activation>
+            <effectiveStatus>enabled</effectiveStatus>
+        </activation>
+    </assignment>
+    <iteration>0</iteration>
+    <iterationToken/>
+    <archetypeRef oid="5f2b96d2-49b5-4a8a-9601-14457309a69b" relation="org:default" type="c:ArchetypeType">
+        <!-- generic-grouper-group -->
+    </archetypeRef>
+    <roleMembershipRef oid="5f2b96d2-49b5-4a8a-9601-14457309a69b" relation="org:default" type="c:ArchetypeType">
+        <!-- generic-grouper-group -->
+    </roleMembershipRef>
+    <roleMembershipRef oid="1f339075-5b2f-4a18-9c98-451f3eb0d28d" relation="org:default" type="c:OrgType">
+        <!-- generic-groups -->
+    </roleMembershipRef>
+    <roleMembershipRef oid="9e5a82fc-7969-4fd8-9f74-e0857969cdbb" relation="org:default" type="c:RoleType">
+        <!-- Editor -->
+    </roleMembershipRef>
+    <activation>
+        <effectiveStatus>enabled</effectiveStatus>
+        <enableTimestamp>2020-07-16T19:16:06.080Z</enableTimestamp>
+    </activation>
+    <displayName>app:wordpress:editor:authorized</displayName>
+    <identifier>app:wordpress:editor:authorized</identifier>
+    <inducement id="2">
+        <targetRef oid="9e5a82fc-7969-4fd8-9f74-e0857969cdbb" relation="org:default" type="c:RoleType">
+            <!-- Editor -->
+        </targetRef>
+    </inducement>
+</org>
+
+</objects>

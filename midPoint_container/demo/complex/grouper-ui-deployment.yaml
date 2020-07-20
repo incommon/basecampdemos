@@ -1,0 +1,79 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: /home/ekromhout/src/kompose/kompose convert -f docker-compose.yml
+    kompose.version: 1.7.0 (HEAD)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: grouper-ui
+  name: grouper-ui
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        io.kompose.service: grouper-ui
+    spec:
+      containers:
+      - args:
+        - bash
+        - -c
+        - while ! curl -s grouper_data:3306 > /dev/null; do echo waiting for mysql
+          on grouper_data to start; sleep 3; done; while ! curl -s ldap://directory:389
+          > /dev/null; do echo waiting for ldap on directory to start; sleep 3; done;
+          exec ui
+        env:
+        - name: ENV
+          value: /usr/share/Modules/init/profile.sh
+        - name: GROUPER_DATABASE_PASSWORD_FILE
+          value: /run/secrets/g_database_password.txt
+        - name: SUBJECT_SOURCE_LDAP_PASSWORD
+          value: password
+        image: grouper-ui
+        name: grouper-ui
+        ports:
+        - containerPort: 443
+        resources: {}
+        volumeMounts:
+        - mountPath: /opt/grouper/conf/grouper.properties
+          name: grouper-ui-claim0
+        - mountPath: /opt/grouper/conf/grouper.client.properties
+          name: grouper-ui-claim1
+        - mountPath: /etc/shibboleth/sp-cert.pem
+          name: grouper-ui-claim2
+        - mountPath: /etc/shibboleth/shibboleth2.xml
+          name: grouper-ui-claim3
+        - mountPath: /etc/shibboleth/idp-metadata.xml
+          name: grouper-ui-claim4
+        - mountPath: /etc/pki/tls/certs/host-cert.pem
+          name: grouper-ui-claim5
+        - mountPath: /etc/pki/tls/certs/cachain.pem
+          name: grouper-ui-claim6
+      restartPolicy: Always
+      volumes:
+      - name: grouper-ui-claim0
+        persistentVolumeClaim:
+          claimName: grouper-ui-claim0
+      - name: grouper-ui-claim1
+        persistentVolumeClaim:
+          claimName: grouper-ui-claim1
+      - name: grouper-ui-claim2
+        persistentVolumeClaim:
+          claimName: grouper-ui-claim2
+      - name: grouper-ui-claim3
+        persistentVolumeClaim:
+          claimName: grouper-ui-claim3
+      - name: grouper-ui-claim4
+        persistentVolumeClaim:
+          claimName: grouper-ui-claim4
+      - name: grouper-ui-claim5
+        persistentVolumeClaim:
+          claimName: grouper-ui-claim5
+      - name: grouper-ui-claim6
+        persistentVolumeClaim:
+          claimName: grouper-ui-claim6
+status: {}

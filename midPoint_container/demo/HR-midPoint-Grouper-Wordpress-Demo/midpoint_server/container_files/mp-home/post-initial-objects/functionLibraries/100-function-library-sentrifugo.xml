@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+	xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+	xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
+	<functionLibrary xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="27ec02e8-4c91-4b6b-89d7-cfc6bc4c377a" version="12">
+    <name>sentrifugo</name>
+    <description>Functions for Grouper AMQP connector</description>
+    <metadata>
+        <requestTimestamp>2020-04-20T17:26:27.349Z</requestTimestamp>
+        <requestorRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+            <!-- administrator -->
+        </requestorRef>
+        <createTimestamp>2020-04-20T17:26:27.368Z</createTimestamp>
+        <creatorRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+            <!-- administrator -->
+        </creatorRef>
+        <createChannel>http://midpoint.evolveum.com/xml/ns/public/gui/channels-3#user</createChannel>
+    </metadata>
+    <iteration>0</iteration>
+    <iterationToken/>
+    <function>
+        <name>createUcfChange</name>
+        <parameter xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xsi:type="c:ExpressionParameterType">
+            <name>message</name>
+            <type>c:AsyncUpdateMessageType</type>
+        </parameter>
+        <returnType>c:UcfChangeType</returnType>
+        <script xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xsi:type="c:ScriptExpressionEvaluatorType">
+            <trace>true</trace>
+            <code>
+				import com.evolveum.midpoint.xml.ns._public.common.common_3.*
+				import com.evolveum.prism.xml.ns._public.types_3.*
+				import static com.evolveum.midpoint.schema.constants.SchemaConstants.*
+				import com.evolveum.midpoint.schema.util.*
+				import com.evolveum.midpoint.prism.path.*
+                		import com.evolveum.midpoint.schema.constants.*
+                		import com.evolveum.midpoint.prism.delta.*
+                		//import com.evolveum.midpoint.model.client.*
+                
+                		ACCOUNT_OBJECT_CLASS = new ItemName(MidPointConstants.NS_RI, 'Account')
+                		ATTR_GIVEN_NAME = new ItemName(MidPointConstants.NS_RI, 'givenName')
+                		ATTR_FAMILY_NAME = new ItemName(MidPointConstants.NS_RI, 'familyName')
+                		ATTR_UID = new ItemName(MidPointConstants.NS_RI, 'uid')
+                		ATTR_EMAIL = new ItemName(MidPointConstants.NS_RI, 'email')
+
+                		TRIGGER_FIRE_AFTER = 60000
+                		TRIGGER_SAFETY_MARGIN = 10000
+
+				payload = midpoint.getMessageBodyAsMap(message)['payload']
+				log.info('payload = {}', payload)
+				name = payload['name'][0]
+            familyName = name['familyName']
+            givenName = name['givenName']
+				email = payload['email'][0]
+            emailAddress = email['emailAddress']
+				sourceId = payload['sourceId'][0]
+            uid = sourceId['source'] + "-" +  sourceId['id']
+					log.info('### {} - {} - {} - {}', familyName, givenName, emailAddress, uid)
+					identifiers = new HashMap()
+					//identifiers.put(ATTR_GIVEN_NAME, givenName)
+					//identifiers.put(ATTR_FAMILY_NAME, familyName)
+					identifiers.put(ATTR_EMAIL, emailAddress)
+					identifiers.put(ATTR_UID, uid)
+					itemDeltaGiven = new ItemDeltaType()
+					itemDeltaGiven.modificationType = ModificationTypeType.REPLACE
+					itemDeltaGiven.path = new ItemPathType(ItemPath.create(ShadowType.F_ATTRIBUTES, ATTR_GIVEN_NAME))
+					itemDeltaGiven.value.add(RawType.fromPropertyRealValue(givenName, null, prismContext))
+					itemDeltaFamily = new ItemDeltaType()
+					itemDeltaFamily.modificationType = ModificationTypeType.REPLACE
+					itemDeltaFamily.path = new ItemPathType(ItemPath.create(ShadowType.F_ATTRIBUTES, ATTR_FAMILY_NAME))
+					itemDeltaFamily.value.add(RawType.fromPropertyRealValue(familyName, null, prismContext))
+					delta = new ObjectDeltaType()
+					delta.changeType = ChangeTypeType.MODIFY
+					delta.itemDelta.add(itemDeltaGiven)
+					delta.itemDelta.add(itemDeltaFamily)
+					return UcfChangeUtil.create(ACCOUNT_OBJECT_CLASS, identifiers, delta, prismContext)
+			</code>
+        </script>
+    </function>
+</functionLibrary>
+
+</objects>

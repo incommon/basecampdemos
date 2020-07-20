@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+	xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+	xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
+	<task xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="060706cc-b3ad-4c36-80e6-bd5c8fa17aff" version="71">
+    <name>Delete shadows on async-sentrifugo</name>
+    <extension xmlns:mext="http://midpoint.evolveum.com/xml/ns/public/model/extension-3">
+        <mext:objectQuery>
+            <q:filter>
+                <q:ref>
+                    <q:path xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3">c:resourceRef</q:path>
+                    <q:value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" oid="732fe695-5d67-4041-a9ad-f4ec2843986c" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xsi:type="c:ObjectReferenceType"/>
+                </q:ref>
+            </q:filter>
+        </mext:objectQuery>
+        <mext:objectType>c:ShadowType</mext:objectType>
+        <mext:optionRaw>true</mext:optionRaw>
+    </extension>
+    <metadata>
+        <modifyTimestamp>2020-07-17T20:15:28.085Z</modifyTimestamp>
+        <modifierRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+            <!-- administrator -->
+        </modifierRef>
+        <modifyChannel>http://midpoint.evolveum.com/xml/ns/public/gui/channels-3#user</modifyChannel>
+    </metadata>
+    <iteration>0</iteration>
+    <iterationToken/>
+    <taskIdentifier>1595015737677-0-1</taskIdentifier>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" relation="org:default" type="c:UserType">
+        <!-- administrator -->
+    </ownerRef>
+    <channel>http://midpoint.evolveum.com/xml/ns/public/gui/channels-3#user</channel>
+    <executionStatus>runnable</executionStatus>
+    <category>Utility</category>
+    <handlerUri>http://midpoint.evolveum.com/xml/ns/public/model/synchronization/task/delete/handler-3</handlerUri>
+    <result>
+        <operation>DeleteTask.run</operation>
+        <status>success</status>
+        <importance>normal</importance>
+        <end>2020-07-17T20:16:24.100Z</end>
+        <token>1000000000000034303</token>
+        <partialResults>
+            <operation>com.evolveum.midpoint.repo.cache.RepositoryCache.countObjects</operation>
+            <qualifier>ShadowType</qualifier>
+            <status>success</status>
+            <importance>normal</importance>
+            <start>2020-07-17T20:16:24.090Z</start>
+            <end>2020-07-17T20:16:24.091Z</end>
+            <microseconds>1098</microseconds>
+            <invocationId>227405</invocationId>
+            <params>
+                <entry key="options">
+                    <paramValue>ObjectOperationOptions(/:raw)</paramValue>
+                </entry>
+                <entry key="type">
+                    <paramValue>http://midpoint.evolveum.com/xml/ns/public/common/common-3#ShadowType</paramValue>
+                </entry>
+                <entry key="query">
+                    <paramValue>Q{REF: resourceRef,PRV(oid=732fe695-5d67-4041-a9ad-f4ec2843986c, targetType=null),PAGING: O: 0,M: 100,,,partial</paramValue>
+                </entry>
+            </params>
+            <token>1000000000000034304</token>
+            <partialResults>
+                <operation>com.evolveum.midpoint.repo.api.RepositoryService.countObjects</operation>
+                <qualifier>ShadowType</qualifier>
+                <status>success</status>
+                <importance>normal</importance>
+                <start>2020-07-17T20:16:24.090Z</start>
+                <end>2020-07-17T20:16:24.091Z</end>
+                <microseconds>1081</microseconds>
+                <invocationId>227406</invocationId>
+                <params>
+                    <entry key="type">
+                        <paramValue>com.evolveum.midpoint.xml.ns._public.common.common_3.ShadowType</paramValue>
+                    </entry>
+                    <entry key="query">
+                        <paramValue>Q{REF: resourceRef,PRV(oid=732fe695-5d67-4041-a9ad-f4ec2843986c, targetType=null),PAGING: O: 0,M: 100,,,partial</paramValue>
+                    </entry>
+                </params>
+                <token>1000000000000034305</token>
+            </partialResults>
+        </partialResults>
+        <partialResults>
+            <operation>com.evolveum.midpoint.repo.api.RepositoryService.modifyObject</operation>
+            <qualifier>TaskType</qualifier>
+            <status>success</status>
+            <importance>normal</importance>
+            <start>2020-07-17T20:16:24.091Z</start>
+            <end>2020-07-17T20:16:24.099Z</end>
+            <microseconds>7733</microseconds>
+            <invocationId>227407</invocationId>
+            <params>
+                <entry key="oid">
+                    <paramValue>060706cc-b3ad-4c36-80e6-bd5c8fa17aff</paramValue>
+                </entry>
+                <entry key="type">
+                    <paramValue>com.evolveum.midpoint.xml.ns._public.common.common_3.TaskType</paramValue>
+                </entry>
+                <entry key="modifications">
+                    <paramValue>PropertyDeltaImpl( / {.../common/common-3}expectedTotal, REPLACE)</paramValue>
+                </entry>
+            </params>
+            <token>1000000000000034306</token>
+        </partialResults>
+        <partialResults>
+            <operation>com.evolveum.midpoint.model.api.ModelService.searchObjects</operation>
+            <status>success</status>
+            <importance>normal</importance>
+            <start>2020-07-17T20:16:24.099Z</start>
+            <end>2020-07-17T20:16:24.100Z</end>
+            <microseconds>1001</microseconds>
+            <invocationId>227408</invocationId>
+            <params>
+                <entry key="type">
+                    <paramValue>http://midpoint.evolveum.com/xml/ns/public/common/common-3#ShadowType</paramValue>
+                </entry>
+                <entry key="searchProvider">
+                    <paramValue>REPOSITORY</paramValue>
+                </entry>
+                <entry key="query">
+                    <paramValue>Q{REF: resourceRef,PRV(oid=732fe695-5d67-4041-a9ad-f4ec2843986c, targetType=null),PAGING: O: 0,M: 100,,,partial</paramValue>
+                </entry>
+            </params>
+            <token>1000000000000034307</token>
+            <partialResults>
+                <operation>com.evolveum.midpoint.repo.cache.RepositoryCache.searchObjects</operation>
+                <qualifier>ShadowType</qualifier>
+                <status>success</status>
+                <importance>normal</importance>
+                <start>2020-07-17T20:16:24.099Z</start>
+                <end>2020-07-17T20:16:24.100Z</end>
+                <microseconds>897</microseconds>
+                <invocationId>227409</invocationId>
+                <params>
+                    <entry key="options">
+                        <paramValue>ObjectOperationOptions(/:raw)</paramValue>
+                    </entry>
+                    <entry key="type">
+                        <paramValue>http://midpoint.evolveum.com/xml/ns/public/common/common-3#ShadowType</paramValue>
+                    </entry>
+                    <entry key="query">
+                        <paramValue>Q{REF: resourceRef,PRV(oid=732fe695-5d67-4041-a9ad-f4ec2843986c, targetType=null),PAGING: O: 0,M: 100,,,partial</paramValue>
+                    </entry>
+                </params>
+                <returns>
+                    <entry key="objectsFound">
+                        <paramValue>0</paramValue>
+                    </entry>
+                </returns>
+                <token>1000000000000034308</token>
+                <partialResults>
+                    <operation>com.evolveum.midpoint.repo.api.RepositoryService.searchObjects</operation>
+                    <qualifier>ShadowType</qualifier>
+                    <status>success</status>
+                    <importance>normal</importance>
+                    <start>2020-07-17T20:16:24.099Z</start>
+                    <end>2020-07-17T20:16:24.100Z</end>
+                    <microseconds>841</microseconds>
+                    <invocationId>227410</invocationId>
+                    <params>
+                        <entry key="type">
+                            <paramValue>com.evolveum.midpoint.xml.ns._public.common.common_3.ShadowType</paramValue>
+                        </entry>
+                        <entry key="query">
+                            <paramValue>Q{REF: resourceRef,PRV(oid=732fe695-5d67-4041-a9ad-f4ec2843986c, targetType=null),PAGING: O: 0,M: 100,,,partial</paramValue>
+                        </entry>
+                    </params>
+                    <token>1000000000000034309</token>
+                </partialResults>
+            </partialResults>
+        </partialResults>
+        <partialResults>
+            <operation>com.evolveum.midpoint.model.impl.util.DeleteTaskHandler.statistics</operation>
+            <status>success</status>
+            <importance>normal</importance>
+            <start>2020-07-17T20:16:24.100Z</start>
+            <end>2020-07-17T20:16:24.100Z</end>
+            <microseconds>2</microseconds>
+            <invocationId>227411</invocationId>
+            <token>1000000000000034310</token>
+            <message>Processed 0 objects in 0 seconds.</message>
+        </partialResults>
+    </result>
+    <resultStatus>success</resultStatus>
+    <lastRunStartTimestamp>2020-07-17T20:16:24.066Z</lastRunStartTimestamp>
+    <lastRunFinishTimestamp>2020-07-17T20:16:24.101Z</lastRunFinishTimestamp>
+    <completionTimestamp>2020-07-17T19:55:37.903Z</completionTimestamp>
+    <progress>0</progress>
+    <operationStats>
+        <environmentalPerformanceInformation>
+            <provisioningStatistics/>
+            <mappingsStatistics/>
+            <notificationsStatistics/>
+        </environmentalPerformanceInformation>
+        <iterativeTaskInformation>
+            <lastSuccessDuration>0</lastSuccessDuration>
+            <totalSuccessDuration>0</totalSuccessDuration>
+            <totalSuccessCount>0</totalSuccessCount>
+            <lastFailureDuration>0</lastFailureDuration>
+            <totalFailureDuration>0</totalFailureDuration>
+            <totalFailureCount>0</totalFailureCount>
+        </iterativeTaskInformation>
+        <actionsExecutedInformation/>
+        <repositoryPerformanceInformation>
+            <operation>
+                <name>modifyObject.TaskType</name>
+                <invocationCount>2</invocationCount>
+                <executionCount>2</executionCount>
+                <totalTime>17</totalTime>
+                <minTime>8</minTime>
+                <maxTime>9</maxTime>
+                <totalWastedTime>0</totalWastedTime>
+                <minWastedTime>0</minWastedTime>
+                <maxWastedTime>0</maxWastedTime>
+            </operation>
+            <operation>
+                <name>countObjects.ShadowType</name>
+                <invocationCount>1</invocationCount>
+                <executionCount>1</executionCount>
+                <totalTime>1</totalTime>
+                <minTime>1</minTime>
+                <maxTime>1</maxTime>
+                <totalWastedTime>0</totalWastedTime>
+                <minWastedTime>0</minWastedTime>
+                <maxWastedTime>0</maxWastedTime>
+            </operation>
+            <operation>
+                <name>searchObjects.ShadowType</name>
+                <invocationCount>1</invocationCount>
+                <executionCount>1</executionCount>
+                <totalTime>1</totalTime>
+                <minTime>1</minTime>
+                <maxTime>1</maxTime>
+                <totalWastedTime>0</totalWastedTime>
+                <minWastedTime>0</minWastedTime>
+                <maxWastedTime>0</maxWastedTime>
+            </operation>
+        </repositoryPerformanceInformation>
+        <cachesPerformanceInformation>
+            <cache>
+                <name>com.evolveum.midpoint.repo.cache.LocalQueryCache.ShadowType</name>
+                <hitCount>0</hitCount>
+                <weakHitCount>0</weakHitCount>
+                <missCount>0</missCount>
+                <passCount>1</passCount>
+                <notAvailableCount>0</notAvailableCount>
+            </cache>
+            <cache>
+                <name>com.evolveum.midpoint.repo.cache.GlobalQueryCache.ShadowType</name>
+                <hitCount>0</hitCount>
+                <weakHitCount>0</weakHitCount>
+                <missCount>0</missCount>
+                <passCount>1</passCount>
+                <notAvailableCount>0</notAvailableCount>
+            </cache>
+            <cache>
+                <name>com.evolveum.midpoint.repo.cache.GlobalObjectCache.SystemConfigurationType</name>
+                <hitCount>1</hitCount>
+                <weakHitCount>0</weakHitCount>
+                <missCount>0</missCount>
+                <passCount>0</passCount>
+                <notAvailableCount>0</notAvailableCount>
+            </cache>
+            <cache>
+                <name>com.evolveum.midpoint.repo.cache.LocalObjectCache.SystemConfigurationType</name>
+                <hitCount>0</hitCount>
+                <weakHitCount>0</weakHitCount>
+                <missCount>0</missCount>
+                <passCount>0</passCount>
+                <notAvailableCount>1</notAvailableCount>
+            </cache>
+        </cachesPerformanceInformation>
+        <operationsPerformanceInformation>
+            <operation>
+                <name>com.evolveum.midpoint.repo.api.RepositoryService.countObjects</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>1081</totalTime>
+                <minTime>1081</minTime>
+                <maxTime>1081</maxTime>
+            </operation>
+            <operation>
+                <name>com.evolveum.midpoint.repo.api.RepositoryService.modifyObject</name>
+                <invocationCount>2</invocationCount>
+                <totalTime>16871</totalTime>
+                <minTime>7733</minTime>
+                <maxTime>9138</maxTime>
+            </operation>
+            <operation>
+                <name>com.evolveum.midpoint.repo.cache.RepositoryCache.countObjects</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>1098</totalTime>
+                <minTime>1098</minTime>
+                <maxTime>1098</maxTime>
+            </operation>
+            <operation>
+                <name>interface com.evolveum.midpoint.notifications.api.NotificationManager.processEvent</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>366</totalTime>
+                <minTime>366</minTime>
+                <maxTime>366</maxTime>
+            </operation>
+            <operation>
+                <name>com.evolveum.midpoint.repo.cache.RepositoryCache.getObject</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>346</totalTime>
+                <minTime>346</minTime>
+                <maxTime>346</maxTime>
+            </operation>
+            <operation>
+                <name>com.evolveum.midpoint.model.api.ModelService.countObjects</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>1194</totalTime>
+                <minTime>1194</minTime>
+                <maxTime>1194</maxTime>
+            </operation>
+            <operation>
+                <name>com.evolveum.midpoint.repo.api.RepositoryService.searchObjects</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>841</totalTime>
+                <minTime>841</minTime>
+                <maxTime>841</maxTime>
+            </operation>
+            <operation>
+                <name>com.evolveum.midpoint.model.api.ModelService.searchObjects</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>1001</totalTime>
+                <minTime>1001</minTime>
+                <maxTime>1001</maxTime>
+            </operation>
+            <operation>
+                <name>com.evolveum.midpoint.model.impl.util.DeleteTaskHandler.statistics</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>2</totalTime>
+                <minTime>2</minTime>
+                <maxTime>2</maxTime>
+            </operation>
+            <operation>
+                <name>com.evolveum.midpoint.repo.cache.RepositoryCache.searchObjects</name>
+                <invocationCount>1</invocationCount>
+                <totalTime>897</totalTime>
+                <minTime>897</minTime>
+                <maxTime>897</maxTime>
+            </operation>
+        </operationsPerformanceInformation>
+        <workBucketManagementPerformanceInformation/>
+        <cachingConfiguration>Caching configuration for thread midPointScheduler_Worker-3 on 2020-07-17T20:16:24.101Z:
+
+Profiles: []</cachingConfiguration>
+        <timestamp>2020-07-17T20:16:24.101Z</timestamp>
+    </operationStats>
+    <expectedTotal>0</expectedTotal>
+    <recurrence>recurring</recurrence>
+    <binding>loose</binding>
+    <schedule>
+        <interval>5</interval>
+    </schedule>
+</task>
+
+</objects>

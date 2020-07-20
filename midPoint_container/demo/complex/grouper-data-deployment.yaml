@@ -1,0 +1,35 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: /home/ekromhout/src/kompose/kompose convert -f docker-compose.yml
+    kompose.version: 1.7.0 (HEAD)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: grouper-data
+  name: grouper-data
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        io.kompose.service: grouper-data
+    spec:
+      containers:
+      - image: grouper-data
+        name: grouper-data
+        ports:
+        - containerPort: 3306
+        resources: {}
+        volumeMounts:
+        - mountPath: /var/lib/mysql
+          name: grouper-data
+      restartPolicy: Always
+      volumes:
+      - name: grouper-data
+        persistentVolumeClaim:
+          claimName: grouper-data
+status: {}

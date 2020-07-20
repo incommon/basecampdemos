@@ -1,0 +1,56 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: /home/ekromhout/src/kompose/kompose convert -f docker-compose.yml
+    kompose.version: 1.7.0 (HEAD)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: grouper-daemon
+  name: grouper-daemon
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        io.kompose.service: grouper-daemon
+    spec:
+      containers:
+      - args:
+        - bash
+        - -c
+        - while ! curl -s grouper_data:3306 > /dev/null; do echo waiting for mysql
+          on grouper_data to start; sleep 3; done; while ! curl -s ldap://directory:389
+          > /dev/null; do echo waiting for ldap on directory to start; sleep 3; done;
+          exec daemon
+        env:
+        - name: ENV
+          value: /usr/share/Modules/init/profile.sh
+        - name: GROUPER_CLIENT_WEBSERVICE_PASSWORD_FILE
+          value: password
+        - name: GROUPER_DATABASE_PASSWORD_FILE
+          value: /run/secrets/g_database_password.txt
+        - name: RABBITMQ_PASSWORD_FILE
+          value: /run/secrets/rabbitmq_password.txt
+        - name: SUBJECT_SOURCE_LDAP_PASSWORD
+          value: password
+        image: grouper-daemon
+        name: grouper-daemon
+        resources: {}
+        volumeMounts:
+        - mountPath: /opt/grouper/conf/grouper.properties
+          name: grouper-daemon-claim0
+        - mountPath: /opt/grouper/conf/grouper.client.properties
+          name: grouper-daemon-claim1
+      restartPolicy: Always
+      volumes:
+      - name: grouper-daemon-claim0
+        persistentVolumeClaim:
+          claimName: grouper-daemon-claim0
+      - name: grouper-daemon-claim1
+        persistentVolumeClaim:
+          claimName: grouper-daemon-claim1
+status: {}
